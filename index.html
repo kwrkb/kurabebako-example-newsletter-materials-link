@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 解説は kurabebako.com の作例記事に置く。検索ではそちらを入口にしたいので、このページは索引に載せない -->
+  <meta name="robots" content="noindex">
+  <title>資料が引っ越しても、案内メールのリンクはそのまま | kurabebako 作例</title>
+  <meta name="description" content="勉強会の案内メールに載せた 1 本のリンクが、開催前は予習シート、終了後は解答つき資料を開く。メールは送り直さない。作ったのは Claude、判断と確認は人間。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <p class="eyebrow">kurabebako の作例 2</p>
+    <h1>資料が引っ越しても、案内メールのリンクはそのまま</h1>
+    <p class="lead">
+      勉強会の案内メールに載せるリンクを 1 本の短縮リンクにしておき、資料の置き場所が変わったら転送先だけを替えます。
+      メールは送り直しません。<strong>Buttondown</strong> で配信し、<strong>Short.io</strong> でリンクを差し替え、
+      <strong>GitHub Pages</strong> に資料を置きました。作ったのは Claude、判断と確認は人間が行いました。
+    </p>
+
+    <section>
+      <h2>案内メールの見本</h2>
+      <div class="mail">
+        <p class="meta"><strong>【はじめての静的サイト公開】資料のご案内</strong>差出人: 勉強会の主催者</p>
+        <p>勉強会「はじめての静的サイト公開」にお申し込みいただき、ありがとうございます。</p>
+        <p>当日の資料は、次のリンクから開けます。</p>
+        <p><a class="button" href="prep/">当日の資料を開く</a></p>
+        <p>開催前は予習シート、終了後は解答つきの資料が開きます。リンクはこのメールのものをそのままお使いください。</p>
+      </div>
+      <p class="note">
+        実際のメールでは、このボタンの先が短縮リンクです。検証に使う短縮リンクは記録を取った後に消すので、
+        この見本のボタンは予習シートへ直接つないでいます。切り替えの前後は下の 2 枚で見比べられます。
+      </p>
+      <ul class="pair">
+        <li><a href="prep/">切り替え前: 予習シート</a></li>
+        <li><a href="answers/">切り替え後: 解答つき資料</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>何を組み合わせたか</h2>
+      <ol class="parts">
+        <li>
+          <h3>資料の置き場所: GitHub Pages</h3>
+          <p>予習シートと解答つき資料を、別々の URL で配信しています。HTML を push するだけです。</p>
+          <p class="ref"><a href="https://kurabebako.com/posts/static-site-hosting-free-tier/">静的サイトの無料ホスティング比較</a></p>
+        </li>
+        <li>
+          <h3>差し替えられるリンク: Short.io</h3>
+          <p>短縮リンクの URL は変えずに、転送先だけを API で替えます。メールに載せるのはこの 1 本です。</p>
+          <p class="ref"><a href="https://kurabebako.com/posts/url-shortener-free-tier/">短縮リンクの無料枠比較</a></p>
+        </li>
+        <li>
+          <h3>案内メールの配信: Buttondown</h3>
+          <p>短縮リンクを載せた案内を下書きし、購読者に 1 回だけ配信します。</p>
+          <p class="ref"><a href="https://kurabebako.com/posts/newsletter-free-tier/">ニュースレター配信サービスの無料枠比較</a></p>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>どう作ったか</h2>
+      <p>
+        リンクの作成と差し替え、メールの下書きは、公式の API を Claude が呼んで行いました。配信の実行だけは人間が行っています。
+        スクリプトと実行ログは
+        <a href="https://github.com/kwrkb/kurabebako-example-newsletter-materials-link">リポジトリ</a>にあります。
+      </p>
+    </section>
+  </main>
+  <footer>
+    <p><a href="https://kurabebako.com/">kurabebako</a> — AI ツール・開発環境・SaaS の比較サイト</p>
+  </footer>
+</body>
+</html>
