@@ -1,0 +1,7 @@
+2026-11-29T11:11:20Z GET api.buttondown.com/v1/emails/em_21sk8vpwe98nsrsgkecn2p57vt -> 200 (1072 ms)
+2026-11-29T11:11:20Z status: メール id=em_21sk8vpwe98nsrsgkecn2p57vt status=sent archival_mode=disabled publish_date=2026-11-29T11:09:57.326778Z
+2026-11-29T11:11:22Z GET api.buttondown.com/v1/emails/em_21sk8vpwe98nsrsgkecn2p57vt/analytics -> 200 (1049 ms)
+2026-11-29T11:11:22Z status: recipients=1 deliveries=1 clicks=0
+2026-11-29T11:11:24Z GET api.buttondown.com/v1/emails?status=sent&page_size=1 -> 200 (1005 ms)
+2026-11-29T11:11:25Z GET api.buttondown.com/v1/subscribers?page_size=1 -> 200 (1035 ms)
+2026-11-29T11:11:25Z status: 配信済みのメール 1 通、購読者 1 件

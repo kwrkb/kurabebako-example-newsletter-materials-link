@@ -4,6 +4,7 @@
 #   bash scripts/link.sh point answers    POST /links/{id} の originalURL を解答版に替え、Location が替わるまでの秒数を記録
 #   bash scripts/link.sh point prep       予習版に戻す
 #   bash scripts/link.sh hop              短縮 URL を 1 回開き、ステータス・Location・Cache-Control を記録（転送先までは追わない）
+#   HOP_QS='?utm_source=x' bash scripts/link.sh hop   クエリを付けて開く（転送先にクエリが引き継がれるかを見る）
 #   bash scripts/link.sh show             GET /links/{id}（いまの転送先と redirectType）
 #   bash scripts/link.sh delete           DELETE /links/{id} → 消えた後に短縮 URL が何を返すか
 LOG_NAME=link
@@ -24,11 +25,12 @@ need_link() {
 hop() {
   local h st loc cc
   h=$(mktemp)
-  st=$(curl -s --max-time 30 -o /dev/null -D "$h" -w '%{http_code}' -A "$UA" "$SHORT_URL") || st="curl-error"
+  # HOP_QS: メールの中のリンクに付いていたクエリ（Buttondown が足す utm_* など）を付けて開くときに渡す
+  st=$(curl -s --max-time 30 -o /dev/null -D "$h" -w '%{http_code}' -A "$UA" "$SHORT_URL${HOP_QS:-}") || st="curl-error"
   loc=$(grep -i '^location:' "$h" | head -1 | tr -d '\r' | cut -d' ' -f2- || true)
   cc=$(grep -i '^cache-control:' "$h" | head -1 | tr -d '\r' | cut -d' ' -f2- || true)
   rm -f "$h"
-  log "hop: GET $SHORT_URL -> $st location=${loc:-なし} cache-control=${cc:-なし}"
+  log "hop: GET $SHORT_URL${HOP_QS:-} -> $st location=${loc:-なし} cache-control=${cc:-なし}"
   printf '%s' "$loc"
 }
 
@@ -84,7 +86,7 @@ case "$MODE" in
     need_key; need_link
     log "--- 短縮リンクを消す ---"
     r=$(http DELETE "$API/links/$LINK_ID" "$AUTH")
-    log "delete: $(last_status) success=$(jq -r '.success // "-"' <<<"$r" 2>/dev/null)"
+    log "delete: $(last_status) success=$(jq -r '.success // "-"' <<<"$r" 2>/dev/null) message=$(jq -r '.message // .error // "-"' <<<"$r" 2>/dev/null | cut -c1-160)"
     [ "$(last_status)" = 200 ] || [ "$(last_status)" = 404 ] || die "削除できなかった"
     hop >/dev/null
     state_set deleted_short_url "$SHORT_URL"

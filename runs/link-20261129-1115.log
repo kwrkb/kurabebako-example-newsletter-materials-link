@@ -1,0 +1,8 @@
+2026-11-29T11:15:07Z --- 転送先を answers に替える（短縮 URL は https://kurabebako-lab.s.gy/study-materials のまま） ---
+2026-11-29T11:15:08Z hop: GET https://kurabebako-lab.s.gy/study-materials -> 302 location=https://kwrkb.github.io/kurabebako-example-newsletter-materials-link/prep/ cache-control=no-cache, no-store, must-revalidate
+2026-11-29T11:15:08Z point: 替える前の Location=https://kwrkb.github.io/kurabebako-example-newsletter-materials-link/prep/
+2026-11-29T11:15:10Z POST api.short.io/links/link_8BH0_0355wwxU0oe3HuzaYzDBcT -> 200 (1168 ms)
+2026-11-29T11:15:10Z point: originalURL=https://kwrkb.github.io/kurabebako-example-newsletter-materials-link/answers/ shortURL=https://kurabebako-lab.s.gy/study-materials redirectType=302
+2026-11-29T11:15:11Z hop: GET https://kurabebako-lab.s.gy/study-materials -> 302 location=https://kwrkb.github.io/kurabebako-example-newsletter-materials-link/answers/ cache-control=no-cache, no-store, must-revalidate
+2026-11-29T11:15:12Z point: 更新 API の送信から 3 秒で Location が替わった（1 回目の確認）
+2026-11-29T11:15:13Z hop: GET https://kurabebako-lab.s.gy/study-materials?utm_source=yugosasaki&utm_medium=email&utm_campaign=u306f-u3058-u3081-u3066-u306e-u9759-u7684-u30b5 -> 302 location=https://kwrkb.github.io/kurabebako-example-newsletter-materials-link/answers/?utm_source=yugosasaki&utm_medium=email&utm_campaign=u306f-u3058-u3081-u3066-u306e-u9759-u7684-u30b5 cache-control=no-cache, no-store, must-revalidate

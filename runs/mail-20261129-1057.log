@@ -1,0 +1,7 @@
+2026-11-29T10:57:53Z --- 配信する（宛先は 1 件だけ） ---
+2026-11-29T10:57:55Z GET api.buttondown.com/v1/subscribers?page_size=1 -> 200 (960 ms)
+2026-11-29T10:57:56Z GET api.buttondown.com/v1/emails/em_21sk8vpwe98nsrsgkecn2p57vt -> 200 (903 ms)
+2026-11-29T10:57:58Z POST api.buttondown.com/v1/subscribers -> 201 (1411 ms)
+2026-11-29T10:57:59Z send: 購読者 id=sub_3wg4gp1rxa912ar8pg01vjt7cf type=regular
+2026-11-29T10:58:01Z PATCH api.buttondown.com/v1/emails/em_21sk8vpwe98nsrsgkecn2p57vt -> 400 (1201 ms)
+2026-11-29T10:58:01Z 中止: 送信の受付が 400: code=email_invalid detail=You need to give your newsletter a name before sending emails.

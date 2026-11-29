@@ -1,0 +1,4 @@
+2026-11-29T11:03:34Z GET api.buttondown.com/v1/emails/em_21sk8vpwe98nsrsgkecn2p57vt -> 200 (1175 ms)
+2026-11-29T11:03:34Z --- 下書きの本文を Markdown 形式と明示して入れ直す（status は draft のまま） ---
+2026-11-29T11:03:36Z PATCH api.buttondown.com/v1/emails/em_21sk8vpwe98nsrsgkecn2p57vt -> 200 (1011 ms)
+2026-11-29T11:03:36Z redraft: 200 status=draft body の先頭=<!-- buttondown-editor-mode: plaintext -->勉�

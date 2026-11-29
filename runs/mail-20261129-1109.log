@@ -1,0 +1,10 @@
+2026-11-29T11:09:50Z --- 配信する（宛先は 1 件だけ） ---
+2026-11-29T11:09:52Z GET api.buttondown.com/v1/subscribers?page_size=1 -> 200 (1085 ms)
+2026-11-29T11:09:53Z GET api.buttondown.com/v1/subscribers/sub_3wg4gp1rxa912ar8pg01vjt7cf -> 200 (1225 ms)
+2026-11-29T11:09:54Z send: 前の実行で作った購読者を使う id=sub_3wg4gp1rxa912ar8pg01vjt7cf type=regular
+2026-11-29T11:09:55Z GET api.buttondown.com/v1/emails/em_21sk8vpwe98nsrsgkecn2p57vt -> 200 (942 ms)
+2026-11-29T11:09:57Z PATCH api.buttondown.com/v1/emails/em_21sk8vpwe98nsrsgkecn2p57vt -> 200 (1204 ms)
+2026-11-29T11:09:57Z send: 受付 status=about_to_send
+2026-11-29T11:10:09Z GET api.buttondown.com/v1/emails/em_21sk8vpwe98nsrsgkecn2p57vt -> 200 (1019 ms)
+2026-11-29T11:10:09Z send: 確認 1 回目 status=sent
+2026-11-29T11:10:10Z send: 受付から 12 秒で status=sent

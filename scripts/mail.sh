@@ -23,6 +23,8 @@ case "$MODE" in
     short=$(state_get short_url); [ -n "$short" ] || die "short_url が無い。先に link.sh create"
     subject=$(sed -n '1s/^Subject: //p' "$TEMPLATE")
     text=$(tail -n +3 "$TEMPLATE"); text=${text//'{{SHORT_URL}}'/$short}
+    # 本文の形式を Markdown と明示する。付けないと自動判定が fancy（HTML）を選び、[文字](URL) がリンクにならず改行も詰まった
+    text="<!-- buttondown-editor-mode: plaintext -->$text"
     log "--- 下書きを作る（status=draft。送信は起きない） ---"
     # archival_mode=disabled: 検証用の 1 通を Buttondown の公開アーカイブに載せない
     body=$(jq -n --arg s "$subject" --arg b "$text" '{subject:$s, body:$b, status:"draft", archival_mode:"disabled"}')
@@ -36,17 +38,28 @@ case "$MODE" in
     : "${MAIL_TO:?MAIL_TO が未設定（自分で管理している検証用の宛先 1 件）}"
     eid=$(state_get email_id); [ -n "$eid" ] || die "email_id が無い。先に draft"
     log "--- 配信する（宛先は 1 件だけ） ---"
-    # 安全装置 1: 既に購読者がいれば、検証の宛先以外に届くので止める
+    # 安全装置 1: 検証の宛先以外の購読者がいれば、そこにも届くので止める。
+    # 前の実行が購読者を作った後で止まっていたら（state に subscriber_id が残る）、その 1 件だけなのを確かめて作り直さない
     n=$(subscriber_count)
-    [ "$n" = 0 ] || die "既存の購読者が $n 件ある。検証の宛先以外に届くので配信しない"
+    sid=$(state_get subscriber_id)
+    if [ -n "$sid" ]; then
+      r=$(http GET "$API/subscribers/$sid" "$AUTH")
+      [ "$(last_status)" = 200 ] || die "state の購読者 $sid が見つからない（$(last_status)）。cleanup してからやり直す"
+      [ "$n" = 1 ] || die "購読者が $n 件ある（この作例が作ったのは 1 件）。検証の宛先以外に届くので配信しない"
+      log "send: 前の実行で作った購読者を使う id=$sid type=$(jq -r .type <<<"$r")"
+    else
+      [ "$n" = 0 ] || die "既存の購読者が $n 件ある。検証の宛先以外に届くので配信しない"
+    fi
     # 安全装置 2: 下書き以外（送信済み・予約済み）なら二重に送らない
     st=$(http GET "$API/emails/$eid" "$AUTH" | jq -r '.status // "-"')
     [ "$st" = draft ] || die "メールの status が $st（draft ではない）。二重に送らない"
-    # 購読者を 1 件だけ作る。type=regular で確認メール（double opt-in）を省く。自分の宛先だから省いてよい
-    r=$(http POST "$API/subscribers" "$AUTH" "$(jq -n --arg e "$MAIL_TO" --arg t "$TAG" '{email_address:$e, type:"regular", tags:[$t]}')")
-    [ "$(last_status)" = 201 ] || die "購読者の作成が $(last_status): $(err "$r")"
-    state_set subscriber_id "$(jq -r .id <<<"$r")"
-    log "send: 購読者 id=$(jq -r .id <<<"$r") type=$(jq -r .type <<<"$r")"
+    if [ -z "$sid" ]; then
+      # 購読者を 1 件だけ作る。type=regular で確認メール（double opt-in）を省く。自分の宛先だから省いてよい
+      r=$(http POST "$API/subscribers" "$AUTH" "$(jq -n --arg e "$MAIL_TO" --arg t "$TAG" '{email_address:$e, type:"regular", tags:[$t]}')")
+      [ "$(last_status)" = 201 ] || die "購読者の作成が $(last_status): $(err "$r")"
+      state_set subscriber_id "$(jq -r .id <<<"$r")"
+      log "send: 購読者 id=$(jq -r .id <<<"$r") type=$(jq -r .type <<<"$r")"
+    fi
     # 下書きを送信待ちにする。新しい鍵の初回は X-Buttondown-Live-Dangerously が要る（400 を記録してから付け直す）
     r=$(http PATCH "$API/emails/$eid" "$AUTH" '{"status":"about_to_send"}')
     if [ "$(jq -r '.code // empty' <<<"$r" 2>/dev/null)" = sending_requires_confirmation ]; then

@@ -1,0 +1,9 @@
+2026-11-29T11:18:55Z --- この作例が作った購読者とメールを消す ---
+2026-11-29T11:18:56Z DELETE api.buttondown.com/v1/subscribers/sub_3wg4gp1rxa912ar8pg01vjt7cf -> 204 (1110 ms)
+2026-11-29T11:18:56Z cleanup: 購読者の削除 -> 204
+2026-11-29T11:18:58Z DELETE api.buttondown.com/v1/emails/em_21sk8vpwe98nsrsgkecn2p57vt -> 204 (1066 ms)
+2026-11-29T11:18:58Z cleanup: メールの削除 -> 204
+2026-11-29T11:19:00Z GET api.buttondown.com/v1/subscribers?page_size=1 -> 200 (1012 ms)
+2026-11-29T11:19:01Z GET api.buttondown.com/v1/emails?status=sent&page_size=1 -> 200 (971 ms)
+2026-11-29T11:19:03Z GET api.buttondown.com/v1/emails?status=draft&page_size=1 -> 200 (994 ms)
+2026-11-29T11:19:03Z cleanup: 残り 購読者 0 件、配信済みのメール 0 通、下書き 1 件

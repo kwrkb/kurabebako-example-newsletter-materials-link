@@ -43,8 +43,9 @@ state_del() {
 # http <METHOD> <URL> <AUTH ヘッダー> [JSON] [追加ヘッダー] → 本文を stdout。ステータスと所要時間はログへ、ステータスは last_status でも読める
 http() {
   local method=$1 url=$2 auth=$3 body=${4:-} extra=${5:-}
-  local args=(-s -D "$HDR" -X "$method" -H "$auth" -H "Content-Type: application/json" -H "Accept: application/json")
-  [ -n "$body" ] && args+=(-d "$body")
+  local args=(-s -D "$HDR" -X "$method" -H "$auth" -H "Accept: application/json")
+  # Content-Type は本文があるときだけ付ける。本文なしの DELETE に application/json を付けると Short.io は 400 を返す
+  [ -n "$body" ] && args+=(-H "Content-Type: application/json" -d "$body")
   [ -n "$extra" ] && args+=(-H "$extra")
   local t0 out status; t0=$(ms)
   out=$(curl "${args[@]}" "$url")

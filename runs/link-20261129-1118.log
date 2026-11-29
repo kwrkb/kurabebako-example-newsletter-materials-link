@@ -1,0 +1,10 @@
+2026-11-29T11:18:07Z GET api.short.io/links/link_8BH0_0355wwxU0oe3HuzaYzDBcT -> 200 (1030 ms)
+2026-11-29T11:18:07Z show: originalURL=https://kwrkb.github.io/kurabebako-example-newsletter-materials-link/answers/ path=study-materials redirectType=302 archived=false
+2026-11-29T11:18:28Z --- 短縮リンクを消す ---
+2026-11-29T11:18:29Z DELETE api.short.io/links/link_8BH0_0355wwxU0oe3HuzaYzDBcT -> 400 (761 ms)
+2026-11-29T11:18:29Z delete: 400 success=-
+2026-11-29T11:18:29Z 中止: 削除できなかった
+2026-11-29T11:18:51Z --- 短縮リンクを消す ---
+2026-11-29T11:18:52Z DELETE api.short.io/links/link_8BH0_0355wwxU0oe3HuzaYzDBcT -> 200 (1123 ms)
+2026-11-29T11:18:53Z delete: 200 success=true message=-
+2026-11-29T11:18:54Z hop: GET https://kurabebako-lab.s.gy/study-materials -> 404 location=なし cache-control=no-cache, no-store, must-revalidate
