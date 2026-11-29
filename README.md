@@ -1,8 +1,8 @@
 # kurabebako-example-newsletter-materials-link
 
 [kurabebako](https://kurabebako.com/) の作例 2 本目「勉強会の資料が引っ越しても、案内メールのリンクをそのまま使えるようにする」の成果物。
-
-資料の見本は[公開ページ](https://kwrkb.github.io/kurabebako-example-newsletter-materials-link/)で見られます。
+解説と判断の理由は [作例の記事](https://kurabebako.com/examples/newsletter-materials-link/)、資料の見本は
+[公開ページ](https://kwrkb.github.io/kurabebako-example-newsletter-materials-link/)で見られます。
 
 作ったのは Claude、判断と確認は人間が行いました。配信の実行と、届いたメールを開く操作は人間が行っています。
 
