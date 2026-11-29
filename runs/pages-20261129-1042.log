@@ -1,0 +1,11 @@
+2026-11-29T10:42:19Z --- GitHub Pages を有効化する（build_type=legacy, source=main:/） ---
+2026-11-29T10:42:20Z POST repos/kwrkb/kurabebako-example-newsletter-materials-link/pages -> 201 html_url=https://kwrkb.github.io/kurabebako-example-newsletter-materials-link/
+2026-11-29T10:42:21Z pages.status=building
+2026-11-29T10:42:37Z pages.status=building
+2026-11-29T10:42:53Z pages.status=building
+2026-11-29T10:43:09Z pages.status=built
+2026-11-29T10:43:10Z pages: status=built html_url=https://kwrkb.github.io/kurabebako-example-newsletter-materials-link/ build=built build_error=-
+2026-11-29T10:43:11Z site: GET https://kwrkb.github.io/kurabebako-example-newsletter-materials-link/ -> 200
+2026-11-29T10:43:11Z 有効化から 200 まで 52 秒
+2026-11-29T10:43:11Z site: GET https://kwrkb.github.io/kurabebako-example-newsletter-materials-link/prep/ -> 200
+2026-11-29T10:43:12Z site: GET https://kwrkb.github.io/kurabebako-example-newsletter-materials-link/answers/ -> 200

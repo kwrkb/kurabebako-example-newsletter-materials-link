@@ -1,0 +1,4 @@
+2026-11-29T10:43:39Z --- 下書きを作る（status=draft。送信は起きない） ---
+2026-11-29T10:43:40Z POST api.buttondown.com/v1/emails -> 201 (1060 ms)
+2026-11-29T10:43:41Z draft: id=em_21sk8vpwe98nsrsgkecn2p57vt status=draft archival_mode=disabled subject=【はじめての静的サイト公開】資料のご案内
+2026-11-29T10:43:41Z draft: 本文に入れたリンク=https://kurabebako-lab.s.gy/study-materials
